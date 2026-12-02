@@ -142,6 +142,13 @@ export const values = [
   {title: 'Integrity', body: 'Deliver top-notch results led by expertise, integrity and innovation.'},
 ];
 
+/** The booking agreement the old site linked from every page. */
+export const contract = {
+  label: 'Service contract',
+  file: '/downloads/wedding-party-service-contract.pdf',
+  size: 'PDF · 2.4 MB',
+};
+
 /** The free planner the old home page offered every visitor. */
 export const planner = {
   eyebrow: 'A gift from us',

@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
-import {brand, categories, contact, nav, planPath, waLink} from '../content';
+import {brand, categories, contact, contract, nav, planPath, waLink} from '../content';
+import {withBase} from '../lib/base';
 import {useEnquiry} from '../lib/enquiry';
 import {usePath} from '../lib/router';
 import {onFrame} from '../lib/scroll';
@@ -295,7 +296,12 @@ export function Footer() {
         <span>
           © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {brand.name} · Pretoria
         </span>
-        <span>Established {brand.established}</span>
+        <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href={withBase(contract.file)} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ivory">
+            {contract.label} <span className="text-stone/70">({contract.size})</span>
+          </a>
+          <span>Established {brand.established}</span>
+        </span>
       </div>
     </footer>
   );
