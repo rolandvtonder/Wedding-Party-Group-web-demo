@@ -146,7 +146,7 @@ export const values = [
 export const contract = {
   label: 'Service contract',
   file: '/downloads/wedding-party-service-contract.pdf',
-  size: 'PDF · 2.4 MB',
+  size: 'PDF · 3.1 MB',
 };
 
 /** The free planner the old home page offered every visitor. */
