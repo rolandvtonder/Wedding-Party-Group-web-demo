@@ -59,6 +59,8 @@ html.lenis body {
   --text-label--letter-spacing: 0.22em;
 
   --ease-silk: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* Slabs and panels: slow out, fast through, slow in — a curtain on a rail. */
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @layer base {
@@ -112,6 +114,18 @@ html.lenis body {
     --color-gold-2: #6b5333;
     --color-ink: #f4efe6;
     --color-ink-2: #ece4d6;
+  }
+  /* On phones the menu's ivory paper slab is full width: same inversion. */
+  @media (width < 48rem) {
+    html[data-menu="on"] header {
+      --color-ivory: #1d1914;
+      --color-linen: #3a3226;
+      --color-stone: #5e5344;
+      --color-gold: #7a5f30;
+      --color-gold-2: #6b5333;
+      --color-ink: #f4efe6;
+      --color-ink-2: #ece4d6;
+    }
   }
 }
 
@@ -190,4 +204,24 @@ html.lenis body {
     transform: translateY(6px);
     opacity: 1;
   }
+}
+
+/* Film grain over everything, like a print on textured card stock. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.6s steps(3) infinite;
+}
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(-3%, 2%, 0); }
+  66% { transform: translate3d(2%, -3%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
 }

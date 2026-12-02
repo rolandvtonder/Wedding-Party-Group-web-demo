@@ -32,6 +32,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <div className="grain" aria-hidden="true" />
     </>
   );
 }

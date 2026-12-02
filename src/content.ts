@@ -169,6 +169,49 @@ export const owner = {
   ],
 };
 
+/**
+ * Straight after the hero: three tall panels slide in one after another.
+ * The second line of each name is set in italic.
+ */
+export type Occasion = {
+  id: string;
+  name: [string, string];
+  href: string;
+  image: string;
+  alt: string;
+  specs: [string, string][];
+};
+
+export const occasions: {heading: string; items: Occasion[]} = {
+  heading: 'Three ways we celebrate',
+  items: [
+    {
+      id: 'weddings',
+      name: ['Weddings', 'your story'],
+      href: '/weddings/',
+      image: photo('sweetheart-table'),
+      alt: 'A sweetheart table with navy draping, gold lanterns and deep red roses.',
+      specs: [['Services', '13 under one roof'], ['Planning', 'Full, partial or on the day']],
+    },
+    {
+      id: 'celebrations',
+      name: ['Celebrations', 'of every size'],
+      href: '/special-events/',
+      image: photo('sweets-table'),
+      alt: 'A birthday sweets table with pink macarons, brownies and a cake under a glass dome.',
+      specs: [['Occasions', 'Birthdays, showers, themes'], ['Also', 'Cakes & entertainment']],
+    },
+    {
+      id: 'functions',
+      name: ['Corporate', '& functions'],
+      href: '/event-management/',
+      image: photo('purple-ballroom'),
+      alt: 'A ballroom set with round tables under chandeliers, washed in violet uplighting.',
+      specs: [['Events', 'Conferences, awards, launches'], ['Management', 'Concept to clean-up']],
+    },
+  ],
+};
+
 export const work = {
   eyebrow: 'Our work',
   heading: 'Real celebrations, styled by our team.',
@@ -528,7 +571,18 @@ export const nav = [
   {label: 'About', href: '/#about'},
 ];
 
-export type RouteMeta = {path: string; title: string; description: string};
+/** The big items in the slab menu, in order. */
+export const menuLinks = [
+  {label: 'Home', href: '/'},
+  {label: 'Weddings', href: '/weddings/'},
+  {label: 'Our work', href: '/our-work/'},
+  {label: 'Rentals', href: '/rentals/'},
+  {label: 'Cakes', href: '/cakes/'},
+  {label: 'About us', href: '/#about'},
+  {label: 'Start planning', href: planPath},
+];
+
+export type RouteMeta ={path: string; title: string; description: string};
 
 export const routes: RouteMeta[] = [
   {path: '/', title: `${brand.name} — Pretoria’s Full-Service Wedding & Event Specialists`, description: 'Décor, flowers, furniture, rentals, stationery, printing and event management under one roof. Established in 2000 — more than 26 years of wedding and event experience in Pretoria.'},

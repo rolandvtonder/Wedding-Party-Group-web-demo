@@ -1,4 +1,4 @@
-import type {AnchorHTMLAttributes, ReactNode, SVGProps} from 'react';
+import type {AnchorHTMLAttributes, ReactNode, Ref, SVGProps} from 'react';
 import {withBase} from '../lib/base';
 import {linkClick} from '../lib/router';
 
@@ -111,7 +111,7 @@ export function Rings({className = ''}: {className?: string}) {
 /* Links & buttons                                                     */
 /* ------------------------------------------------------------------ */
 
-type AProps = AnchorHTMLAttributes<HTMLAnchorElement> & {href: string; onNavigate?: () => void};
+type AProps = AnchorHTMLAttributes<HTMLAnchorElement> & {href: string; onNavigate?: () => void; ref?: Ref<HTMLAnchorElement>};
 
 /** An in-site link that routes without a reload (external links behave normally). */
 export function A({onNavigate, onClick, href, ...props}: AProps) {

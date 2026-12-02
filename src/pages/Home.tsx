@@ -4,6 +4,7 @@ import {Mosaic} from '../components/Gallery';
 import {PlannerGift} from '../components/PageParts';
 import {Heritage} from '../components/Heritage';
 import {Journey} from '../components/Journey';
+import {Occasions} from '../components/Occasions';
 import {Plan} from '../components/Plan';
 import {Roof} from '../components/Roof';
 import {A, Eyebrow, Icon, btn} from '../components/ui';
@@ -15,6 +16,7 @@ export function Home() {
   return (
     <>
       <Unveil />
+      <Occasions />
       <Roof />
       <Heritage />
       <Journey />

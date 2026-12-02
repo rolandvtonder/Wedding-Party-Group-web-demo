@@ -18,8 +18,9 @@ import {A, Crest, Icon, btn} from './ui';
  *                resolve one line at a time, then yield
  *   0.50 – 0.68  the arch steps aside and the brand, disciplines and the
  *                three calls to action come forward
- *   0.84 – 1.00  everything lifts and the stage fades to ink, which is
- *                where the page continues
+ *   0.84 – 1.00  the camera pulls back: the whole stage blurs, dims and
+ *                shrinks away, then hands over to ink, where the three
+ *                occasion panels slide in
  *
  * The photo is shown sharp only inside the arch: the old site's images top out
  * around 960px, so the full-bleed copy behind is deliberately out of focus,
@@ -47,6 +48,7 @@ export function Unveil() {
   const hudRef = useRef<HTMLDivElement>(null);
   const yearRef = useRef<HTMLSpanElement>(null);
   const fadeRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const reducedRef = useRef(reduced);
   reducedRef.current = reduced;
@@ -202,7 +204,13 @@ export function Unveil() {
       hudRef.current!.style.opacity = String(range(p, 0.1, 0.18) * (1 - range(p, 0.5, 0.58)));
       yearRef.current!.textContent = String(Math.round(lerp(2000, YEAR_NOW, easeOutCubic(range(p, 0.08, 0.72)))));
 
-      fadeRef.current!.style.opacity = String(easeInOutCubic(exit));
+      // The pull-back: a camera move, not a fade. Blur and dim only once it
+      // starts, so the stage isn't filtered for the rest of the scene.
+      const stage = stageRef.current!;
+      const pull = easeInOutCubic(exit);
+      stage.style.transform = exit > 0 ? `scale(${(1 - pull * 0.08).toFixed(4)})` : '';
+      stage.style.filter = exit > 0.01 ? `blur(${(pull * 16).toFixed(1)}px) brightness(${(1 - pull * 0.5).toFixed(3)})` : '';
+      fadeRef.current!.style.opacity = String(easeInOutCubic(range(p, 0.93, 1)));
     });
 
     return () => {
@@ -214,6 +222,7 @@ export function Unveil() {
   return (
     <section id="top" ref={rootRef} aria-label="Welcome" className="relative" style={{height: `${STAGE_VH}svh`}}>
       <div className="sticky top-0 h-screen-s overflow-hidden bg-ink">
+        <div ref={stageRef} className="absolute inset-0 origin-center">
         {/* The room, out of focus. */}
         <div ref={ambientRef} aria-hidden="true" className="absolute inset-0 will-change-transform">
           <img src={hero.image} alt="" className="size-full scale-110 object-cover blur-[22px] saturate-[1.15]" fetchPriority="high" decoding="async" />
@@ -324,6 +333,8 @@ export function Unveil() {
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 max-md:hidden md:bottom-5">
             Scroll <Icon.Chevron className="size-3.5 motion-safe:animate-[drift-down_2.4s_ease-in-out_infinite]" />
           </div>
+        </div>
+
         </div>
 
         {/* Hand-off to the page below. */}
