@@ -271,6 +271,12 @@ export function Footer() {
             <li>
               <A href="/weddings/" className="hover:text-ivory">Weddings</A>
             </li>
+            <li>
+              <A href="/our-work/" className="hover:text-ivory">Our work</A>
+            </li>
+            <li>
+              <A href="/cakes/" className="hover:text-ivory">Cakes</A>
+            </li>
             {categories.map((c) => (
               <li key={c.slug}>
                 <A href={c.path} className="hover:text-ivory">

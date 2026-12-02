@@ -38,6 +38,13 @@ export function onFrame(fn: Tick): () => void {
   };
 }
 
+/** Freezes the page behind a modal (and lets it go again). */
+export function lockScroll(locked: boolean) {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+  document.documentElement.style.overflow = locked ? 'hidden' : '';
+}
+
 /** Jumps or glides to an absolute scroll position. */
 export function scrollToY(y: number, immediate = false) {
   if (lenis) lenis.scrollTo(y, {immediate, duration: 1.6});

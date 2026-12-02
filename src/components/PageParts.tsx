@@ -1,5 +1,6 @@
 import {useEffect, useRef, type ReactNode} from 'react';
-import {categories, planPath, waLink} from '../content';
+import {categories, planPath, planner, waLink} from '../content';
+import {withBase} from '../lib/base';
 import {useReveals} from '../hooks/useReveals';
 import {easeOutCubic, lerp, range} from '../lib/math';
 import {onFrame} from '../lib/scroll';
@@ -133,6 +134,42 @@ export function CtaBand({except}: {except?: string}) {
           ))}
         </ul>
       </nav>
+    </section>
+  );
+}
+
+/** The free planner, offered on the home and Weddings pages as the old site did. */
+export function PlannerGift() {
+  const ref = useReveals<HTMLElement>();
+  return (
+    <section ref={ref} aria-labelledby="planner-title" className="bg-ink px-4 py-20 sm:px-6 md:px-[6vw] md:py-28">
+      <div className="brackets relative grid items-center gap-10 p-8 text-gold/50 md:grid-cols-[auto_1fr_auto] md:gap-14 md:p-12" data-reveal>
+        <div aria-hidden="true" className="relative mx-auto h-40 w-32 shrink-0 md:mx-0">
+          <span className="absolute inset-0 translate-x-3 -translate-y-3 rotate-6 rounded-[2px] bg-ivory/15" />
+          <span className="absolute inset-0 flex flex-col gap-2 rounded-[2px] bg-ivory p-4 shadow-[0_20px_40px_-12px_rgb(0_0_0/0.6)]">
+            <span className="font-script text-[1.375rem] leading-none text-ink">Checklist</span>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className="flex items-center gap-1.5">
+                <span className="size-2 rounded-[1px] ring-1 ring-ink/40" />
+                <span className="h-px flex-1 bg-ink/25" />
+              </span>
+            ))}
+          </span>
+        </div>
+        <div className="text-center md:text-left">
+          <p className="font-script text-[2.25rem] leading-none text-gold">{planner.eyebrow}</p>
+          <h2 id="planner-title" className="mt-3 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight text-ivory">
+            {planner.heading}
+          </h2>
+          <p className="mx-auto mt-3 max-w-[36rem] text-body text-linen md:mx-0">{planner.body}</p>
+        </div>
+        <div className="text-center">
+          <a href={withBase(planner.file)} download className={btn.gold}>
+            <Icon.Arrow className="size-4 rotate-90" /> Download free
+          </a>
+          <p className="mt-3 text-[0.75rem] tracking-[0.12em] text-stone uppercase">{planner.size}</p>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,11 +1,13 @@
 import {work} from '../content';
 import {useReveals} from '../hooks/useReveals';
 import {Mosaic} from '../components/Gallery';
+import {PlannerGift} from '../components/PageParts';
 import {Heritage} from '../components/Heritage';
 import {Journey} from '../components/Journey';
 import {Plan} from '../components/Plan';
 import {Roof} from '../components/Roof';
-import {Eyebrow} from '../components/ui';
+import {A, Eyebrow, Icon, btn} from '../components/ui';
+import {setups} from '../data/portfolio';
 import {Unveil} from '../components/Unveil';
 import {Owner, Why} from '../components/Why';
 
@@ -19,6 +21,7 @@ export function Home() {
       <Work />
       <Why />
       <Owner />
+      <PlannerGift />
       <Plan />
     </>
   );
@@ -38,6 +41,11 @@ function Work() {
         <p className="max-w-[24rem] text-body text-linen">{work.body}</p>
       </div>
       <Mosaic items={work.items} />
+      <div className="mt-14 text-center md:mt-20">
+        <A href="/our-work/" className={btn.ghost}>
+          See all {setups.length} setups <Icon.Arrow className="size-4" />
+        </A>
+      </div>
     </section>
   );
 }

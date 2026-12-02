@@ -92,7 +92,15 @@ export function Unveil() {
       const root = rootRef.current;
       if (!root) return;
       const {p, rect} = pinProgress(root);
-      if (rect.bottom < 0) return;
+      if (rect.bottom < 0) {
+        // Jumped straight past the stage (a deep link, a fast flick): make
+        // sure the header isn't left in its veil colours.
+        if (veilOn !== false) {
+          veilOn = false;
+          html.dataset.veil = 'off';
+        }
+        return;
+      }
 
       const veilK = range(p, 0, 0.16);
       const exit = range(p, 0.84, 1);

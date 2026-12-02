@@ -166,10 +166,20 @@ export function Plan({standalone = false}: {standalone?: boolean}) {
                 <span className="text-stone">or {contact.phoneAltLabel}</span>
               </a>
             </li>
-            <li>
-              <a href={`mailto:${contact.email}`} className="flex items-center gap-3 hover:text-ivory">
-                <Icon.Mail className="size-5 text-gold" /> {contact.email}
-              </a>
+            <li className="flex gap-3">
+              <Icon.Mail className="mt-0.5 size-5 shrink-0 text-gold" />
+              <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[auto_1fr]">
+                {contact.departments.map((d) => (
+                  <div key={d.email} className="contents">
+                    <dt className="text-stone">{d.label}</dt>
+                    <dd className="max-sm:mb-1.5">
+                      <a href={`mailto:${d.email}`} className="[overflow-wrap:anywhere] hover:text-ivory">
+                        {d.email}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </li>
             <li className="flex gap-3">
               <Icon.Pin className="mt-0.5 size-5 shrink-0 text-gold" />

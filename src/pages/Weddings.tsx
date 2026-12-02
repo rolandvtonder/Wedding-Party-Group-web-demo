@@ -1,7 +1,7 @@
 import {planPath, testimonial, weddings} from '../content';
 import {useReveals} from '../hooks/useReveals';
 import {Mosaic} from '../components/Gallery';
-import {CtaBand, PageHero} from '../components/PageParts';
+import {CtaBand, PageHero, PlannerGift} from '../components/PageParts';
 import {A, Eyebrow, Rings, btn} from '../components/ui';
 
 export function Weddings() {
@@ -28,6 +28,7 @@ export function Weddings() {
         <Mosaic items={weddings.gallery} />
       </section>
       <Quote />
+      <PlannerGift />
       <CtaBand />
     </>
   );

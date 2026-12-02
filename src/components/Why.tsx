@@ -1,4 +1,4 @@
-import {contact, owner, testimonial, why} from '../content';
+import {contact, owner, testimonial, values, why} from '../content';
 import {useReveals} from '../hooks/useReveals';
 import {Eyebrow, Icon} from './ui';
 
@@ -87,6 +87,15 @@ export function Owner() {
             </p>
           ))}
           <p className="mt-8 font-script text-[2.5rem] leading-none text-gold">Renette</p>
+          <h3 className="mt-12 text-label text-gold uppercase">Our core values</h3>
+          <ul className="mt-5 grid gap-6 sm:grid-cols-3">
+            {values.map((v) => (
+              <li key={v.title} className="border-t border-gold/25 pt-4">
+                <p className="font-display text-[1.375rem] text-ivory">{v.title}</p>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-linen">{v.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -10,6 +10,7 @@ import {startScroll} from './lib/scroll';
 import {Home} from './pages/Home';
 import {Service} from './pages/Service';
 import {Quote, Weddings} from './pages/Weddings';
+import {Cakes, Work} from './pages/Work';
 
 export default function App() {
   const reduced = useReducedMotion();
@@ -38,6 +39,8 @@ export default function App() {
 export function Page({path}: {path: string}) {
   if (path === '/') return <Home />;
   if (path === '/weddings/') return <Weddings />;
+  if (path === '/our-work/') return <Work />;
+  if (path === '/cakes/') return <Cakes />;
   if (path === '/start-planning/')
     return (
       <>

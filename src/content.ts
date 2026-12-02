@@ -34,6 +34,14 @@ export const contact = {
   facebook: 'https://www.facebook.com/weddingpartysa',
   instagram: 'https://www.instagram.com/weddings.at.weddingparty/',
   google: {rating: '4.5', reviews: 127},
+  /** The departments listed on the old Contact page. */
+  departments: [
+    {label: 'General enquiries', email: 'info@weddingparty.co.za'},
+    {label: 'Graphics & stationery', email: 'graphics@weddingparty.co.za'},
+    {label: 'Reception', email: 'reception@weddingparty.co.za'},
+    {label: 'Dispatch & rentals', email: 'dispatch@weddingparty.co.za'},
+    {label: 'Accounts', email: 'accounts@weddingparty.co.za'},
+  ],
 };
 
 export const waLink = (text = 'Hello Wedding Party, I’d like to start planning an event.') =>
@@ -125,6 +133,22 @@ export const testimonial = {
     'Wedding Party excelled because they were organised, well connected, accessible and communicated at a very high professional level. Every great orchestra needs a great conductor and every great football team needs a great quarterback; a memorable wedding needs Wedding Party.',
   name: 'James Motsepe',
   role: 'Groom',
+};
+
+/** The three core values, from the old About page. */
+export const values = [
+  {title: 'Excellence', body: 'Provide excellence through thoughtful communication and dynamic team collaboration.'},
+  {title: 'Authenticity', body: 'Produce memorable and authentic experiences with creativity and professionalism.'},
+  {title: 'Integrity', body: 'Deliver top-notch results led by expertise, integrity and innovation.'},
+];
+
+/** The free planner the old home page offered every visitor. */
+export const planner = {
+  eyebrow: 'A gift from us',
+  heading: 'Your free wedding checklist & planner.',
+  body: 'A month-by-month checklist from twelve months out to the day after — the same one we hand our own couples. Print it, tick it off, and keep the notes page for everything else.',
+  file: '/downloads/wedding-checklist-and-planner.pdf',
+  size: 'PDF · 650 KB · 5 pages',
 };
 
 export const owner = {
@@ -421,6 +445,7 @@ export const servicePages: Record<string, ServicePage> = {
     intro: [
       'Bring us the occasion and the theme; we’ll bring décor, flowers, furniture, rentals, cakes, printing and entertainment, all from one team.',
     ],
+    note: 'See our cakes on the Cakes page, and every past setup under Our Work.',
     offersHeading: 'Occasions we style',
     offers: [
       {title: 'Milestone birthdays', body: 'From fourteenth-birthday bashes to fortieth and beyond.'},
@@ -428,7 +453,7 @@ export const servicePages: Record<string, ServicePage> = {
       {title: 'Baby showers & gender reveals', body: 'Soft, playful styling and celebration cakes.'},
       {title: 'Corporate events', body: 'Formal awards ceremonies, functions and launches.'},
       {title: 'Themed parties', body: 'Gatsby, Moroccan, Cowboy Western — or your own idea.'},
-      {title: 'Entertainment', body: 'DJs, pianists, fire dancers, fireworks, a cigar bar and lawn games.'},
+      {title: 'Entertainment', body: 'DJs, pianists, acrobats, fire dancers, fireworks, karaoke, a cigar bar and lawn games.'},
     ],
     tags: {
       heading: 'Recent occasions',
@@ -445,6 +470,31 @@ export const servicePages: Record<string, ServicePage> = {
       {src: photo('drinks-station'), alt: 'Juice dispensers on a drinks station'},
     ],
   },
+};
+
+/* ------------------------------------------------------------------ */
+/* Our Work & Cakes                                                    */
+/* ------------------------------------------------------------------ */
+
+export const workPage = {
+  eyebrow: 'Our work',
+  lead: 'Every setup below was designed, dressed and delivered by our team — weddings, milestone birthdays, kitchen teas, themed parties and corporate evenings. Open any of them to see the whole gallery.',
+};
+
+export const cakesPage = {
+  eyebrow: 'Cakes',
+  title: 'Wedding and celebration cakes, made to suit the day.',
+  lead: 'A huge variety of flavours and designs — or bring us your own idea and we’ll help you create the perfect cake.',
+  intro: [
+    'Your cake should reflect your taste and still be practical on the day. A cake that melts outside a glass marquee, or in a venue in mid-summer, is the last thing you want.',
+    'So start early. Your venue shapes the design: delicate buttercream won’t stand up to the heat the way sturdier fondant will at an outdoor summer wedding. Once your venue is secured, it’s time to choose your cake.',
+  ],
+  tips: [
+    {title: 'Start with the venue', body: 'Indoor or outdoor, summer or winter — it decides what will hold up.'},
+    {title: 'Buttercream or fondant', body: 'Buttercream for cooler days and soft finishes; fondant for heat and sharp detail.'},
+    {title: 'Flavours & designs', body: 'Choose from our range, or mix flavours tier by tier.'},
+    {title: 'Your own idea', body: 'Send us a picture or a sketch on WhatsApp and we’ll design around it.'},
+  ],
 };
 
 export const rentalRules = [
@@ -467,7 +517,7 @@ export const rentalRules = [
 export const nav = [
   {label: 'Weddings', href: '/weddings/'},
   {label: 'Rentals', href: '/rentals/'},
-  {label: 'Our work', href: '/#work'},
+  {label: 'Our work', href: '/our-work/'},
   {label: 'About', href: '/#about'},
 ];
 
@@ -484,6 +534,8 @@ export const routes: RouteMeta[] = [
   {path: '/printing/', title: `Event Printing, Laser-Cutting & Sandblasting | ${brand.name}`, description: 'All formats of printing, laser-cutting and sandblasting in-house: signage, seating charts, personalised glassware and gift packaging.'},
   {path: '/event-management/', title: `Wedding & Event Management in Pretoria | ${brand.name}`, description: 'Full-service planning, partial planning, day-of coordination and elopement packages from a Pretoria team established in 2000.'},
   {path: '/special-events/', title: `Birthdays, Kitchen Teas & Corporate Events | ${brand.name}`, description: 'Décor, flowers, rentals, cakes and entertainment for birthdays, kitchen teas, gender reveals, corporate events and themed parties.'},
+  {path: '/our-work/', title: `Our Work — Weddings & Events We've Styled | ${brand.name}`, description: 'Thirty-eight weddings, birthdays, showers, themed parties and corporate events styled by the Wedding Party team in Pretoria — browse every setup.'},
+  {path: '/cakes/', title: `Wedding & Celebration Cakes in Pretoria | ${brand.name}`, description: 'Wedding and celebration cakes in a huge variety of flavours and designs — or bring us your own idea. See cakes we have made.'},
   {path: '/start-planning/', title: `Start Planning — Request a Quote | ${brand.name}`, description: 'Tell us about your wedding or event and we’ll come back with ideas and a quote. WhatsApp 082 685 8885.'},
 ];
 

@@ -30,6 +30,8 @@ every push to `main`, with `BASE_PATH=/<repo>/` so links and images work under
 | --- | --- |
 | Every word, contact detail, page title and description | `src/content.ts` |
 | Rental catalogue (233 items) | `src/data/rentals.ts` + `public/media/rentals/` |
+| Our Work galleries (38 setups) and cakes | `src/data/portfolio.ts` + `public/media/work/`, `public/media/cakes/` |
+| Free planner download | `public/downloads/wedding-checklist-and-planner.pdf` |
 | Photographs | `public/media/photos/` (WebP) |
 | Logo crest, seal, favicon, social card | `public/media/brand/`, `public/favicon.png`, `public/media/og.jpg` |
 | Colours and type | `@theme` block in `src/index.css` |
